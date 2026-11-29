@@ -4,4 +4,5 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="src\Blacus.ServiceNowTableAPIWrapper.csproj" />
+  <Project Path="tests\ServiceNowTableAPIWrapper.Tests\ServiceNowTableAPIWrapper.Tests.csproj" />
 </Solution>

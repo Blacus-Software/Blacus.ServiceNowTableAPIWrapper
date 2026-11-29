@@ -122,8 +122,8 @@ internal static class EndpointUriBuilder
         {
             string modeStr = options.DisplayValue.Value switch
             {
-                DisplayValueMode.True => "true",
-                DisplayValueMode.All => "all",
+                SysParmDisplayValueOptions.True => "true",
+                SysParmDisplayValueOptions.All => "all",
                 _ => "false"
             };
             pairs.Add($"sysparm_display_value={Uri.EscapeDataString(modeStr)}");

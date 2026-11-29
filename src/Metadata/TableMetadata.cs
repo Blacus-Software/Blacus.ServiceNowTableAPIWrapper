@@ -43,18 +43,18 @@ public static class TableMetadata<T> where T : class, IServiceNowRecord
         TableName = tableAttr?.TableName;
 
         // 2. Annotation-based default TableRequestOptions
-        SysparmQueryAttribute? queryAttr = type.GetCustomAttribute<SysparmQueryAttribute>(true);
-        SysparmFieldsAttribute? fieldsAttr = type.GetCustomAttribute<SysparmFieldsAttribute>(true);
-        SysparmDisableAutoFieldsAttribute? disableAutoAttr = type.GetCustomAttribute<SysparmDisableAutoFieldsAttribute>(true);
-        SysparmDisplayValueAttribute? displayValueAttr = type.GetCustomAttribute<SysparmDisplayValueAttribute>(true);
-        SysparmExcludeReferenceLinkAttribute? excludeLinkAttr = type.GetCustomAttribute<SysparmExcludeReferenceLinkAttribute>(true);
-        SysparmViewAttribute? viewAttr = type.GetCustomAttribute<SysparmViewAttribute>(true);
-        SysparmLimitAttribute? limitAttr = type.GetCustomAttribute<SysparmLimitAttribute>(true);
-        SysparmOffsetAttribute? offsetAttr = type.GetCustomAttribute<SysparmOffsetAttribute>(true);
-        SysparmNoCountAttribute? noCountAttr = type.GetCustomAttribute<SysparmNoCountAttribute>(true);
-        SysparmQueryCategoryAttribute? categoryAttr = type.GetCustomAttribute<SysparmQueryCategoryAttribute>(true);
-        SysparmQueryNoDomainAttribute? noDomainAttr = type.GetCustomAttribute<SysparmQueryNoDomainAttribute>(true);
-        SysparmSuppressPaginationHeaderAttribute? suppressLinkAttr = type.GetCustomAttribute<SysparmSuppressPaginationHeaderAttribute>(true);
+        SysParmQueryAttribute? queryAttr = type.GetCustomAttribute<SysParmQueryAttribute>(true);
+        SysParmFieldsAttribute? fieldsAttr = type.GetCustomAttribute<SysParmFieldsAttribute>(true);
+        SysParmDisableAutoFieldsAttribute? disableAutoAttr = type.GetCustomAttribute<SysParmDisableAutoFieldsAttribute>(true);
+        SysParmDisplayValueAttribute? displayValueAttr = type.GetCustomAttribute<SysParmDisplayValueAttribute>(true);
+        SysParmExcludeReferenceLinkAttribute? excludeLinkAttr = type.GetCustomAttribute<SysParmExcludeReferenceLinkAttribute>(true);
+        SysParmViewAttribute? viewAttr = type.GetCustomAttribute<SysParmViewAttribute>(true);
+        SysParmLimitAttribute? limitAttr = type.GetCustomAttribute<SysParmLimitAttribute>(true);
+        SysParmOffsetAttribute? offsetAttr = type.GetCustomAttribute<SysParmOffsetAttribute>(true);
+        SysParmNoCountAttribute? noCountAttr = type.GetCustomAttribute<SysParmNoCountAttribute>(true);
+        SysParmQueryCategoryAttribute? categoryAttr = type.GetCustomAttribute<SysParmQueryCategoryAttribute>(true);
+        SysParmQueryNoDomainAttribute? noDomainAttr = type.GetCustomAttribute<SysParmQueryNoDomainAttribute>(true);
+        SysParmSuppressPaginationHeaderAttribute? suppressLinkAttr = type.GetCustomAttribute<SysParmSuppressPaginationHeaderAttribute>(true);
 
         PropertyInfo[] properties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
         var fieldNames = new List<string>();

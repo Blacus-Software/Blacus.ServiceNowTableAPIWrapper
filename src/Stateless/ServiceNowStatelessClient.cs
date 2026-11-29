@@ -17,6 +17,7 @@ using Blacus.ServiceNowTableAPIWrapper.Metadata;
 using Blacus.ServiceNowTableAPIWrapper.Models;
 using Blacus.ServiceNowTableAPIWrapper.Serialization;
 using Blacus.ServiceNowTableAPIWrapper.Stateless.Internal;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
 /// <summary>
@@ -48,6 +49,7 @@ public sealed class ServiceNowStatelessClient : IServiceNowStatelessClient
     /// <param name="httpClient">The HTTP client to use for all requests.</param>
     /// <param name="options">Options containing transport configuration.</param>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="httpClient"/> is null.</exception>
+    [ActivatorUtilitiesConstructor]
     public ServiceNowStatelessClient(HttpClient httpClient, IOptions<ServiceNowTransportOptions>? options)
         : this(httpClient, options?.Value)
     {
