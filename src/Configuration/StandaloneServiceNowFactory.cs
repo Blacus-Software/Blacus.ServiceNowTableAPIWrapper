@@ -175,11 +175,11 @@ public static class StandaloneServiceNowFactory
 
     private sealed class StandaloneClient : IStandaloneServiceNowClient
     {
-        private readonly IServiceNowClient _inner;
+        private readonly IServiceNowTableClient _inner;
         private readonly IDisposable _disposableStateless;
         private bool _disposed;
 
-        public StandaloneClient(IServiceNowClient inner, IDisposable disposableStateless)
+        public StandaloneClient(IServiceNowTableClient inner, IDisposable disposableStateless)
         {
             _inner = inner;
             _disposableStateless = disposableStateless;

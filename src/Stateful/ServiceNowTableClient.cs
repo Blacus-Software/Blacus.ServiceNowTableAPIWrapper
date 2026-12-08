@@ -1,4 +1,4 @@
-namespace Blacus.ServiceNowTableAPIWrapper.Stateful;
+namespace Blacus.ServiceNowTableAPIWrapper;
 
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using Blacus.ServiceNowTableAPIWrapper.Models;
 /// Implements the Tier 2 stateful ServiceNow Table API client. Binds a <see cref="ServiceNowConnection"/>
 /// and delegates all operations directly to <see cref="IServiceNowStatelessClient"/>.
 /// </summary>
-public class ServiceNowTableClient : IServiceNowClient
+public class ServiceNowTableClient : IServiceNowTableClient
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ServiceNowTableClient"/> class.

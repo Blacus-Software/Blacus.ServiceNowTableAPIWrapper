@@ -82,22 +82,87 @@ internal static class EndpointUriBuilder
         }
 
         string existingQuery = absoluteUri.Query;
-        string combinedQuery;
         if (string.IsNullOrEmpty(existingQuery) || existingQuery == "?")
         {
-            combinedQuery = additionalQuery;
-        }
-        else
-        {
-            combinedQuery = existingQuery + "&" + additionalQuery.TrimStart('?');
+            var uriBuilder = new UriBuilder(absoluteUri)
+            {
+                Query = additionalQuery.TrimStart('?')
+            };
+
+            return uriBuilder.Uri;
         }
 
-        var uriBuilder = new UriBuilder(absoluteUri)
+        var existingParams = ParseQueryString(existingQuery);
+        var additionalParams = ParseQueryString(additionalQuery);
+
+        var mergedParams = new List<KeyValuePair<string, string?>>(existingParams);
+        var existingKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < existingParams.Count; i++)
         {
-            Query = combinedQuery.TrimStart('?')
+            existingKeys.Add(existingParams[i].Key);
+        }
+
+        for (int i = 0; i < additionalParams.Count; i++)
+        {
+            KeyValuePair<string, string?> param = additionalParams[i];
+            if (!existingKeys.Contains(param.Key))
+            {
+                mergedParams.Add(param);
+                existingKeys.Add(param.Key);
+            }
+        }
+
+        var sb = new StringBuilder();
+        for (int i = 0; i < mergedParams.Count; i++)
+        {
+            if (i > 0)
+            {
+                sb.Append('&');
+            }
+
+            KeyValuePair<string, string?> pair = mergedParams[i];
+            sb.Append(pair.Key);
+            if (pair.Value is not null)
+            {
+                sb.Append('=').Append(pair.Value);
+            }
+        }
+
+        var resultBuilder = new UriBuilder(absoluteUri)
+        {
+            Query = sb.ToString()
         };
 
-        return uriBuilder.Uri;
+        return resultBuilder.Uri;
+    }
+
+    private static List<KeyValuePair<string, string?>> ParseQueryString(string query)
+    {
+        var result = new List<KeyValuePair<string, string?>>();
+        string trimmed = query.TrimStart('?');
+        if (string.IsNullOrEmpty(trimmed))
+        {
+            return result;
+        }
+
+        string[] pairs = trimmed.Split('&', StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < pairs.Length; i++)
+        {
+            string pair = pairs[i];
+            int equalsIndex = pair.IndexOf('=');
+            if (equalsIndex >= 0)
+            {
+                string key = pair.Substring(0, equalsIndex);
+                string value = pair.Substring(equalsIndex + 1);
+                result.Add(new KeyValuePair<string, string?>(key, value));
+            }
+            else
+            {
+                result.Add(new KeyValuePair<string, string?>(pair, null));
+            }
+        }
+
+        return result;
     }
 
     private static Uri CombineUri(Uri baseUri, string relativePath, string queryString)

@@ -12,6 +12,6 @@ public interface IStandaloneServiceNowStatelessClient : IServiceNowStatelessClie
 /// <summary>
 /// Represents a standalone, disposable bound ServiceNow client.
 /// </summary>
-public interface IStandaloneServiceNowClient : IServiceNowClient, IDisposable
+public interface IStandaloneServiceNowClient : IServiceNowTableClient, IDisposable
 {
 }

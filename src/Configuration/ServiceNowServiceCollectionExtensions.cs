@@ -59,7 +59,7 @@ public static class ServiceNowServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Registers both the Tier 1 <see cref="IServiceNowStatelessClient"/> and a default bound Tier 2 <see cref="IServiceNowClient"/>
+    /// Registers both the Tier 1 <see cref="IServiceNowStatelessClient"/> and a default bound Tier 2 <see cref="IServiceNowTableClient"/>
     /// configured with the specified <see cref="ServiceNowConnection"/>.
     /// </summary>
     /// <param name="services">The service collection.</param>
@@ -84,7 +84,7 @@ public static class ServiceNowServiceCollectionExtensions
 
         services.AddServiceNowStatelessClient(configure);
         services.TryAddSingleton(connection);
-        services.TryAddTransient<IServiceNowClient>(sp =>
+        services.TryAddTransient<IServiceNowTableClient>(sp =>
         {
             IServiceNowStatelessClient stateless = sp.GetRequiredService<IServiceNowStatelessClient>();
             return new ServiceNowTableClient(connection, stateless);

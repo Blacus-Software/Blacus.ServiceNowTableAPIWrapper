@@ -7,10 +7,12 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Linq;
 using Blacus.ServiceNowTableAPIWrapper.Authentication;
 using Blacus.ServiceNowTableAPIWrapper.Configuration;
 using Blacus.ServiceNowTableAPIWrapper.Models;
 using Blacus.ServiceNowTableAPIWrapper.Stateless;
+using Blacus.ServiceNowTableAPIWrapper.Stateless.Internal;
 using Xunit;
 
 public sealed class StatelessClientTests
@@ -256,5 +258,89 @@ public sealed class StatelessClientTests
         ServiceNowDeleteResult result = await client.DeleteAsync<TestIncident>(connection, "");
         Assert.False(result.IsSuccess);
         Assert.Equal(ServiceNowErrorKind.InvalidRequest, result.Error?.Kind);
+    }
+
+    [Fact]
+    public void BuildUriFromExisting_DeduplicatesParameters()
+    {
+        var baseUri = new Uri("https://instance.service-now.com");
+        var connection = new ServiceNowConnection(baseUri, new BasicCredentialProvider("admin", "secret"));
+        var existingUri = new Uri("https://instance.service-now.com/api/now/table/task?sysparm_limit=5&sysparm_offset=5&sysparm_query=active%3Dtrue");
+
+        var options = new TableRequestOptions
+        {
+            Query = "active=true",
+            Limit = 5,
+            DisplayValue = SysParmDisplayValueOptions.True
+        };
+
+        Uri resultUri = EndpointUriBuilder.BuildUriFromExisting(connection, existingUri, options, shapeOnly: true);
+
+        // Should have display_value added
+        Assert.Contains("sysparm_display_value=true", resultUri.Query);
+        // Should preserve existing offset and limit without duplication
+        Assert.Contains("sysparm_offset=5", resultUri.Query);
+        Assert.Contains("sysparm_limit=5", resultUri.Query);
+
+        // Ensure no duplicate keys
+        string[] parts = resultUri.Query.TrimStart('?').Split('&');
+        var keys = parts.Select(p => p.Split('=')[0]).ToList();
+        Assert.Equal(keys.Distinct(StringComparer.OrdinalIgnoreCase).Count(), keys.Count);
+    }
+
+    [Fact]
+    public async Task StreamRecordsAsync_MultiPagePagination_DoesNotDuplicateQueryParams()
+    {
+        var requestedUris = new List<Uri>();
+
+        var handler = new MockHttpMessageHandler(req =>
+        {
+            requestedUris.Add(req.RequestUri!);
+            int offset = 0;
+            string query = req.RequestUri!.Query;
+            if (query.Contains("sysparm_offset=5"))
+            {
+                offset = 5;
+            }
+
+            string json = offset == 0
+                ? """{"result": [{"sys_id": "1", "number": "INC1"}, {"sys_id": "2", "number": "INC2"}]}"""
+                : """{"result": [{"sys_id": "3", "number": "INC3"}]}""";
+
+            var resp = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(json, Encoding.UTF8, "application/json")
+            };
+
+            if (offset == 0)
+            {
+                resp.Headers.Add("Link", "<https://instance.service-now.com/api/now/table/incident?sysparm_limit=2&sysparm_offset=5&sysparm_query=active%3Dtrue>; rel=\"next\"");
+            }
+
+            return resp;
+        });
+
+        var client = new ServiceNowStatelessClient(new HttpClient(handler));
+        var options = new TableRequestOptions
+        {
+            Query = "active=true",
+            Limit = 2
+        };
+
+        var records = new List<TestIncident>();
+        await foreach (var item in client.StreamRecordsAsync<TestIncident>(TestConnection, options))
+        {
+            Assert.True(item.IsSuccess);
+            records.Add(item.Value!);
+        }
+
+        Assert.Equal(3, records.Count);
+        Assert.Equal(2, requestedUris.Count);
+
+        // Verify page 2 request URI did NOT duplicate sysparm_query or sysparm_limit
+        Uri page2Uri = requestedUris[1];
+        string[] queryParts = page2Uri.Query.TrimStart('?').Split('&');
+        var keys = queryParts.Select(p => p.Split('=')[0]).ToList();
+        Assert.Equal(keys.Distinct(StringComparer.OrdinalIgnoreCase).Count(), keys.Count);
     }
 }

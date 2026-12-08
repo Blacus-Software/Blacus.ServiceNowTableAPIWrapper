@@ -11,7 +11,7 @@ using Blacus.ServiceNowTableAPIWrapper.Models;
 /// Defines the Tier 2 stateful ServiceNow Table API client contract. Holds a bound <see cref="ServiceNowConnection"/>
 /// and delegates all network operations directly to <see cref="IServiceNowStatelessClient"/>.
 /// </summary>
-public interface IServiceNowClient
+public interface IServiceNowTableClient
 {
     /// <summary>
     /// Gets the bound ServiceNow connection used by this client.

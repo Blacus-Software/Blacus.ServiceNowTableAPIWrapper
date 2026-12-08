@@ -203,7 +203,7 @@ public sealed class ServiceNowStatelessClient : IServiceNowStatelessClient
         }
 
         TableRequestOptions resolved = ResolveOptions<T>(options);
-        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, recordUri, resolved, shapeOnly: false);
+        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, recordUri, resolved, shapeOnly: true);
         return await ExecuteGetSingleAsync<T>(connection, uri, resolved, cancellationToken).ConfigureAwait(false);
     }
 
@@ -224,7 +224,7 @@ public sealed class ServiceNowStatelessClient : IServiceNowStatelessClient
             return ServiceNowResult<dynamic>.Failure(ServiceNowErrorKind.InvalidRequest, "recordUri must not be null.");
         }
 
-        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, recordUri, options, shapeOnly: false);
+        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, recordUri, options, shapeOnly: true);
         return await ExecuteGetSingleDynamicAsync(connection, uri, cancellationToken).ConfigureAwait(false);
     }
 
@@ -289,7 +289,7 @@ public sealed class ServiceNowStatelessClient : IServiceNowStatelessClient
         }
 
         TableRequestOptions resolved = ResolveOptions<T>(options);
-        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, pageUri, resolved, shapeOnly: false);
+        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, pageUri, resolved, shapeOnly: true);
         return await ExecuteGetPageAsync<T>(connection, uri, resolved, cancellationToken).ConfigureAwait(false);
     }
 
@@ -310,7 +310,7 @@ public sealed class ServiceNowStatelessClient : IServiceNowStatelessClient
             return CreateFailedPageResult<dynamic>(ServiceNowErrorKind.InvalidRequest, "pageUri must not be null.");
         }
 
-        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, pageUri, options, shapeOnly: false);
+        Uri uri = EndpointUriBuilder.BuildUriFromExisting(connection, pageUri, options, shapeOnly: true);
         return await ExecuteGetPageDynamicAsync(connection, uri, options, cancellationToken).ConfigureAwait(false);
     }
 

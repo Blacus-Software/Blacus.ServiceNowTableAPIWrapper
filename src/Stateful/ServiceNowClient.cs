@@ -1,11 +1,11 @@
-namespace Blacus.ServiceNowTableAPIWrapper.Stateful;
+namespace Blacus.ServiceNowTableAPIWrapper;
 
 using System;
 using Blacus.ServiceNowTableAPIWrapper.Abstractions;
 using Blacus.ServiceNowTableAPIWrapper.Authentication;
 
 /// <summary>
-/// Alias for <see cref="ServiceNowTableClient"/> implementing <see cref="IServiceNowClient"/>.
+/// Alias for <see cref="ServiceNowTableClient"/> implementing <see cref="IServiceNowTableClient"/>.
 /// </summary>
 public sealed class ServiceNowClient : ServiceNowTableClient
 {

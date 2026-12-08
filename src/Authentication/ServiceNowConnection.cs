@@ -41,6 +41,7 @@ public sealed class ServiceNowConnection
     /// <exception cref="ArgumentException">Thrown when <see cref="IServiceNowCredential.Url"/> is invalid or not an absolute URI.</exception>
     public ServiceNowConnection(IServiceNowCredential credential)
     {
+
         ArgumentNullException.ThrowIfNull(credential);
 
         if (string.IsNullOrWhiteSpace(credential.Url))
@@ -50,11 +51,13 @@ public sealed class ServiceNowConnection
 
         if (!Uri.TryCreate(credential.Url, UriKind.Absolute, out var uri))
         {
-            throw new ArgumentException($"The credential URL '{credential.Url}' is not a valid absolute URI.", nameof(credential));
+            // throw new ArgumentException($"The credential URL '{credential.Url}' is not a valid absolute URI.", nameof(credential));
+            uri = new Uri($"https://{credential.Url}");
         }
 
         InstanceUrl = uri;
         CredentialProvider = new CredentialProviderAdapter(credential);
+
     }
 
     /// <summary>

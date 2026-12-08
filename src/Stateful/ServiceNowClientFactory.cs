@@ -5,7 +5,7 @@ using Blacus.ServiceNowTableAPIWrapper.Abstractions;
 using Blacus.ServiceNowTableAPIWrapper.Authentication;
 
 /// <summary>
-/// Factory for creating bound <see cref="IServiceNowClient"/> instances backed by a shared <see cref="IServiceNowStatelessClient"/>.
+/// Factory for creating bound <see cref="IServiceNowTableClient"/> instances backed by a shared <see cref="IServiceNowStatelessClient"/>.
 /// </summary>
 public sealed class ServiceNowClientFactory : IServiceNowClientFactory
 {
@@ -22,7 +22,7 @@ public sealed class ServiceNowClientFactory : IServiceNowClientFactory
     }
 
     /// <inheritdoc />
-    public IServiceNowClient CreateClient(ServiceNowConnection connection)
+    public IServiceNowTableClient CreateClient(ServiceNowConnection connection)
     {
         if (connection is null)
         {
