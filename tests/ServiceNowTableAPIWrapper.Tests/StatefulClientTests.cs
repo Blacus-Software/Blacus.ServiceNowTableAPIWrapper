@@ -85,7 +85,7 @@ public sealed class StatefulClientTests
             new System.Net.Http.HttpClient(new MockHttpMessageHandler(r => new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.OK))));
 
         var factory = new ServiceNowClientFactory(stateless);
-        IServiceNowClient client = factory.CreateClient(connection);
+        IServiceNowTableClient client = factory.CreateClient(connection);
 
         Assert.NotNull(client);
         Assert.Same(connection, client.Connection);

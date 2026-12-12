@@ -41,7 +41,7 @@ public sealed class ConfigurationTests
         var factory = sp.GetService<IServiceNowClientFactory>();
         Assert.NotNull(factory);
 
-        var client = sp.GetService<IServiceNowClient>();
+        var client = sp.GetService<IServiceNowTableClient>();
         Assert.NotNull(client);
         Assert.Same(connection, client.Connection);
     }
