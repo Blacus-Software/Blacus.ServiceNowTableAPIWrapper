@@ -4,7 +4,7 @@
 
 Read `SPEC.md` completely before generating, refactoring, or reviewing any file in this repository. Every contribution MUST obey all architectural rules, coding standards, and verification gates below without exception.
 
---- 
+---
 
 ## 1. Core Architectural Boundaries
 

@@ -8,7 +8,7 @@
 	  <RootNamespace>Blacus.ServiceNowTableAPIWrapper</RootNamespace>
 	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 	  <Title>Blacus ServiceNow Table API Wrapper</Title>
-	  <Version>10.2.1</Version>
+	  <Version>10.2.2</Version>
 	  <PackageId>Blacus.ServiceNowTableAPIWrapper</PackageId>
 	  <Authors>Blacus</Authors>
 	  <Product>Blacus.ServiceNowTableAPIWrapper</Product>
